@@ -9,20 +9,31 @@ import {
   Tv,
   LifeBuoy,
   Rocket,
+  ScanSearch,
+  Archive,
+  Share2,
 } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Guide",
   description:
-    "How to use Universal Installer: install modes (Shizuku, Root, Dhizuku), supported formats, installer profiles, install options, VirusTotal scanning, Android TV, and fixes for the errors people hit most.",
+    "How to use Universal Installer v2.3: install modes (Shizuku, Porter, Root, Dhizuku), supported formats, APK Inspector & 16 KB page size checker, APK Extractor, Quick Drop, 8× URL downloader, AppShield 650 MB & VirusTotal scanning, Android TV & Wear OS, and troubleshooting.",
   keywords: [
     "Universal Installer guide",
     "how to use Universal Installer",
     "Shizuku install APK",
     "Dhizuku install APK",
+    "Porter Shizuku bridge",
     "silent install Android no root",
     "install split APK Android",
     "APKS XAPK APKM installer",
+    "APK Inspector",
+    "16 KB page size checker",
+    "AndroidManifest.xml viewer",
+    "APK Extractor backup",
+    "Quick Drop share APK",
+    "8x URL APK downloader",
+    "AppShield 650 MB scan",
     "allow downgrade Android",
     "Wear OS APK installer",
     "Wear OS package installer",
@@ -32,7 +43,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Universal Installer guide",
     description:
-      "Install modes, formats, profiles, install options and troubleshooting.",
+      "Install modes, formats, APK Inspector, 16 KB checker, backups, Quick Drop, AppShield & troubleshooting.",
     url: "/guide",
     type: "article",
     images: ["/images/featureGraphic.png"],
@@ -41,7 +52,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Universal Installer guide",
     description:
-      "Install modes, formats, profiles, install options and troubleshooting.",
+      "Install modes, formats, APK Inspector, 16 KB checker, backups, Quick Drop, AppShield & troubleshooting.",
     images: ["/images/featureGraphic.png"],
   },
   robots: { index: true, follow: true },
@@ -52,10 +63,13 @@ const sections = [
   { id: "start", label: "Quick start", icon: Rocket },
   { id: "modes", label: "Install modes", icon: Smartphone },
   { id: "formats", label: "Supported formats", icon: Package },
+  { id: "inspector", label: "APK Inspector", icon: ScanSearch },
+  { id: "backup", label: "Extractor & Debloater", icon: Archive },
+  { id: "transfer", label: "Quick Drop & URL DL", icon: Share2 },
   { id: "options", label: "Install options", icon: Terminal },
   { id: "profiles", label: "Installer profiles", icon: User },
-  { id: "virustotal", label: "VirusTotal", icon: ShieldCheck },
-  { id: "tv", label: "Android TV", icon: Tv },
+  { id: "virustotal", label: "AppShield & VirusTotal", icon: ShieldCheck },
+  { id: "tv", label: "Android TV & Wear OS", icon: Tv },
   { id: "troubleshooting", label: "Troubleshooting", icon: LifeBuoy },
 ];
 
@@ -241,8 +255,8 @@ export default function GuidePage() {
               />
               <Card
                 icon={Zap}
-                title="Shizuku"
-                body="Installs silently and unlocks every option below. Needs the Shizuku app installed and running — started over wireless debugging or root. Shizuku has to be restarted after each reboot unless your device is rooted."
+                title="Shizuku (and Porter bridge)"
+                body="Installs silently and unlocks every option below. Needs the Shizuku app installed and running — started over wireless debugging or root. On phones and tablets, Porter can also serve the Shizuku bridge so you can run silent installs without switching workflows. Shizuku has to be restarted after each reboot unless your device is rooted."
               />
               <Card
                 icon={Terminal}
@@ -255,18 +269,56 @@ export default function GuidePage() {
                 body="Silent installs with neither root nor ADB, shown as its own switch rather than a fourth mode. Dhizuku runs as device owner, so unlike Shizuku it keeps working after a reboot with nothing to restart. The catch is setup — device owner can only be granted on a device with no accounts signed in — and it supports Allow downgrade only; the other options below need Shizuku or Root."
               />
             </div>
+            <p className="mt-4 text-sm">
+              All modes include an automatic <strong>Stall Watchdog</strong> and Android 15+ foreground-service timeout handling so long or stuck installs surface clear actions instead of hanging silently.
+            </p>
           </Section>
 
           <Section id="formats" title="Supported formats">
             <p>
-              APK, APKS, XAPK, APKM, APK+ and ZIP archives that contain a
-              package. Split bundles are unpacked and installed as one app, and
-              OBB data inside an XAPK is copied to the right folder afterwards.
+              APK, browser-renamed <code className="rounded bg-black/5 px-1.5 py-0.5 font-mono text-xs dark:bg-white/10">.apk.1</code> files,{" "}
+              <code className="rounded bg-black/5 px-1.5 py-0.5 font-mono text-xs dark:bg-white/10">application/octet-stream</code> share intents, APKS, XAPK, APKM, APK+, and ZIP archives that contain a package. Split bundles are unpacked and installed as one app, and OBB data inside an XAPK is copied to the right folder afterwards.
             </p>
             <p className="mt-3">
-              For split bundles you can choose which splits to include —
-              languages, screen densities and CPU architectures you do not need
-              can be left out to save space.
+              You can also merge multiple individual split APKs manually into a single install session, choose which language/density/ABI splits to include, and rely on built-in fallback AXML, bundle, and signing-block parsing for packages targeting newer Android SDKs.
+            </p>
+          </Section>
+
+          <Section id="inspector" title="APK Inspector & Analyzer">
+            <p>
+              Inspect any local package or installed app in depth right on your device before you install or keep it:
+            </p>
+            <ul className="mt-3 flex list-disc flex-col gap-2 pl-5">
+              <li>
+                <strong>AndroidManifest.xml viewer:</strong> Read, search, copy, and export the decoded manifest as an <code className="rounded bg-black/5 px-1.5 py-0.5 font-mono text-xs dark:bg-white/10">.xml</code> file.
+              </li>
+              <li>
+                <strong>16 KB Page Size checker (Android 15+):</strong> Verify whether 64-bit native <code className="rounded bg-black/5 px-1.5 py-0.5 font-mono text-xs dark:bg-white/10">.so</code> libraries are 16 KB ELF-aligned for modern Android 15 and Android 16 devices.
+              </li>
+              <li>
+                <strong>Security flags &amp; Exodus trackers:</strong> Check debuggable, cleartext HTTP, allowBackup, unprotected exported components, and known tracker signatures inside DEX bytecode.
+              </li>
+              <li>
+                <strong>Certificate &amp; tech stack details:</strong> Inspect APK signing schemes (v1–v4), certificate expiry, SHA-256/MD5 fingerprints, framework stack, and DEX/native/resource/asset size breakdown.
+              </li>
+            </ul>
+          </Section>
+
+          <Section id="backup" title="APK Extractor, Backup & Debloater">
+            <p>
+              Extract and back up installed apps as APK/APKS with one tap straight into your Downloads folder using <strong>MediaStore.Downloads</strong> and SAF — <strong>no All-Files Access permission required</strong>.
+            </p>
+            <p className="mt-3">
+              In the Manage tab, filter user and system apps, batch uninstall, export <strong>debloat lists</strong> for reuse, and submit eligible local APK backups directly to APKMirror with built-in duplicate-check submission history.
+            </p>
+          </Section>
+
+          <Section id="transfer" title="Quick Drop, LAN Share & 8× URL Downloader">
+            <p>
+              Transfer packages wirelessly across Phone, Android TV, and Wear OS using <strong>Quick Drop</strong> (6-digit PIN with auto-expiring drops) or the built-in <strong>Wi-Fi LAN HTTP server</strong> and local web dashboard.
+            </p>
+            <p className="mt-3">
+              The <strong>8× Multi-Connection URL Downloader</strong> splits direct package links dynamically across 1×/2×/4×/8× connections with parallel queues and Pause/Resume. Optional 1-tap Email OTP <strong>Cloud Sync</strong> keeps settings and supported history in sync across devices.
             </p>
           </Section>
 
@@ -339,10 +391,12 @@ export default function GuidePage() {
             </p>
           </Section>
 
-          <Section id="virustotal" title="VirusTotal scanning">
+          <Section id="virustotal" title="AppShield & VirusTotal security">
             <p>
-              Any package can be checked against VirusTotal before you install
-              it. It needs a free API key: get one at{" "}
+              Every package can be checked before you install it with built-in <strong>AppShield</strong> and <strong>VirusTotal</strong> integration: fast MD5 &amp; SHA-256 hash lookup, deep bundle scanning up to <strong>650 MB</strong> (with automatic base APK fallback), a 0–100 safety score, corrupted APK pre-checks, and transparent false-positive reporting.
+            </p>
+            <p className="mt-3">
+              Prefer using your own quota? Get a free VirusTotal API key at{" "}
               <a
                 href="https://www.virustotal.com/gui/my-apikey"
                 target="_blank"
@@ -351,24 +405,19 @@ export default function GuidePage() {
               >
                 virustotal.com
               </a>{" "}
-              and paste it into Settings → Advanced.
-            </p>
-            <p className="mt-3">
-              Scanning is manual — tap <strong>Check with VirusTotal</strong> on
-              the install screen. Turn on strict mode to be warned whenever you
-              are about to install something that has never been scanned.
+              and paste it into Settings → Security. Turn on strict mode to be warned whenever you are about to install something that has never been scanned.
             </p>
           </Section>
 
-          <Section id="tv" title="Android TV">
+          <Section id="tv" title="Android TV & Wear OS">
             <p>
-              There is a separate Android TV build with a D-pad-first interface.
-              Send packages from your phone over Wi-Fi, browse what is already
-              on the box, and install without fighting a touch UI with a remote.
+              <strong>Android TV:</strong> A dedicated D-pad-first build with a floating navigation rail, <strong>Quick Drop</strong> 6-digit PIN receive, Wi-Fi LAN transfer, multi-threaded URL downloads, AppShield scan details, Shizuku/Root install engines, and APKMirror duplicate-check submissions — all usable with a remote.
             </p>
             <p className="mt-3">
-              It has its own package name, so it installs alongside the phone
-              app rather than replacing it. You can download the Android TV APK from{" "}
+              <strong>Wear OS:</strong> A smartwatch companion featuring round and square watch-face layouts, Shizuku &amp; Root install engines with custom install source (<code className="rounded bg-black/5 px-1.5 py-0.5 font-mono text-xs dark:bg-white/10">-i</code>), Quick Drop PIN receive, direct URL download, APK extraction/backup, and Android 15+ service timeout stability.
+            </p>
+            <p className="mt-3">
+              Each platform APK is available on{" "}
               <a
                 href="https://github.com/pass-with-high-score/universal-installer/releases/latest"
                 target="_blank"
@@ -377,7 +426,7 @@ export default function GuidePage() {
               >
                 GitHub Releases
               </a>
-              .
+              , and Phone, Tablet &amp; Wear OS are also on Google Play.
             </p>
           </Section>
 

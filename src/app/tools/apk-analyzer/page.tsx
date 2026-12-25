@@ -143,10 +143,7 @@ export default function ApkAnalyzerPage() {
             Happy with what you see?
           </h2>
           <p className="mt-2 text-zinc-600 dark:text-zinc-300">
-            Universal Installer installs split bundles and XAPK archives that
-            the built-in installer refuses, can scan a package against
-            VirusTotal first, and tells you the real reason when an install
-            fails.
+            Universal Installer brings an even deeper <strong>APK Inspector</strong> directly to Android — with a decoded <code className="rounded bg-black/5 px-1.5 py-0.5 font-mono text-xs dark:bg-white/10">AndroidManifest.xml</code> viewer, 16 KB Page Size checker (Android 15+), Exodus tracker scan, and v1–v4 certificate details — plus split APK/XAPK installs, AppShield 650 MB &amp; VirusTotal scanning, and clear explanations when an install fails.
           </p>
           <div className="mt-4 flex flex-col gap-2 sm:flex-row">
             <a

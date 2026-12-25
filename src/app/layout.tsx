@@ -22,12 +22,12 @@ const geistMono = Geist_Mono({
 const SITE_URL = "https://universal-installer.pwhs.app";
 const SITE_NAME = "Universal Installer";
 const SITE_DESCRIPTION =
-  "Professional Android package manager for Phone, Wear OS smartwatches & Android TV with expressive UI, installer profiles, silent install via Shizuku, and LAN sharing. The ultimate APK, APKS, XAPK, and APKM installer for power users.";
+  "100% ad-free Android APK, XAPK & Split APK installer for Phone, Android TV & Wear OS. Includes a deep APK Analyzer & Inspector (AndroidManifest.xml, 16 KB page size checker, Exodus trackers), 1-tap APK Extractor & backup, AppShield 650 MB security scanner, Quick Drop, and silent installs via Shizuku, Root & Dhizuku.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Universal Installer — The Ultimate APK, XAPK & Split APK Installer",
+    default: "Universal Installer — Ad-Free APK, XAPK & Split APK Installer",
     template: "%s · Universal Installer",
   },
   description: SITE_DESCRIPTION,
@@ -38,17 +38,30 @@ export const metadata: Metadata = {
     "APKS installer",
     "XAPK installer",
     "APKM installer",
+    "ad-free APK installer",
+    "APK analyzer",
+    "APK extractor",
+    "APK backup",
+    "APK inspector",
+    "16 KB page size checker",
+    "AndroidManifest viewer",
+    "app debloater",
+    "APK share",
+    "send APK to TV",
+    "sideload Android",
+    "AppShield",
+    "Quick Drop",
+    "Material 3 Expressive",
     "Wear OS APK installer",
     "Wear OS package installer",
     "Android TV APK installer",
     "installer profiles",
-    "expressive ui",
-    "bouncy animations",
     "split APK installer",
     "Android package installer",
     "silent install Android",
     "Shizuku installer",
     "Root installer",
+    "Dhizuku installer",
     "APKPure installer",
     "APKMirror installer",
     "VirusTotal APK scan",
@@ -68,7 +81,7 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: "Universal Installer — Premium APK & XAPK Installer for Android",
+    title: "Universal Installer — Ad-Free APK, XAPK & Split APK Installer",
     description: SITE_DESCRIPTION,
     locale: "en_US",
     images: [
@@ -76,13 +89,13 @@ export const metadata: Metadata = {
         url: "/images/featureGraphic.png",
         width: 1024,
         height: 500,
-        alt: "Universal Installer — expressive Android package manager",
+        alt: "Universal Installer — ad-free Android APK, XAPK & Split APK installer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Universal Installer — Professional APK, XAPK & APKM Installer",
+    title: "Universal Installer — Ad-Free APK, XAPK & Split APK Installer",
     description: SITE_DESCRIPTION,
     images: ["/images/featureGraphic.png"],
   },
