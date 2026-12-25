@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import {
   Smartphone,
   Zap,
@@ -455,6 +456,28 @@ export default function GuidePage() {
               . Include your Android version and which install mode you were
               using — those two answer most questions on their own.
             </p>
+            <div className="mt-8 rounded-3xl border border-black/5 bg-gradient-to-br from-[color:var(--brand-soft)] to-white p-6 sm:p-7 dark:border-white/10 dark:from-[#2a1407] dark:to-zinc-950">
+              <h3 className="text-lg font-semibold text-zinc-900 font-display dark:text-white">
+                Want deeper walkthroughs?
+              </h3>
+              <p className="mt-1.5 text-sm text-zinc-600 dark:text-zinc-300">
+                Browse step-by-step tutorials covering 16 KB page size checks, APK backups, Shizuku debloating, Quick Drop transfers, AppShield 650 MB scans, Wear OS, and Android TV.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <Link
+                  href="/blog"
+                  className="inline-flex h-10 items-center justify-center rounded-full bg-[color:var(--brand)] px-5 text-sm font-semibold text-white hover:bg-[color:var(--brand-dark)]"
+                >
+                  Explore 12 step-by-step guides →
+                </Link>
+                <Link
+                  href="/tools/apk-analyzer"
+                  className="inline-flex h-10 items-center justify-center rounded-full border border-black/10 bg-white px-5 text-sm font-semibold text-zinc-900 hover:bg-black/5 dark:border-white/15 dark:bg-white/5 dark:text-white"
+                >
+                  Try APK Analyzer
+                </Link>
+              </div>
+            </div>
           </Section>
         </div>
       </div>

@@ -4,11 +4,18 @@ import { BookOpen, ArrowRight, Clock, Calendar, Sparkles } from "lucide-react";
 import { ARTICLES } from "@/lib/articles";
 
 export const metadata: Metadata = {
-  title: "Android Sideloading & Package Guides — Universal Installer Blog",
+  title: "Android Sideloading, APK Inspector & Package Guides — Universal Installer Blog",
   description:
-    "Expert guides and tutorials on Android package management, installing Split APKs (.apks, .xapk, .apkm), Wear OS sideloading, Android TV installation, and Shizuku silent installs.",
+    "Expert guides on Universal Installer v2.3: checking 16 KB page size compatibility, inspecting AndroidManifest.xml, extracting APK backups without root, debloating with Shizuku, Quick Drop & 8× URL downloads, AppShield 650 MB & VirusTotal scanning, Wear OS, and Android TV.",
   keywords: [
     "Android sideloading guide",
+    "16 KB page size checker",
+    "APK Inspector",
+    "APK Extractor",
+    "App Debloater",
+    "Quick Drop",
+    "AppShield 650 MB",
+    "install apk.1 file android",
     "install apk on wear os",
     "android tv apk install",
     "how to install xapk",
