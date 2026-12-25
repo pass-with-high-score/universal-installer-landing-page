@@ -1,96 +1,148 @@
 import Image from "next/image";
 import Link from "next/link";
 import TrackedLink from "@/components/TrackedLink";
+import ShowcaseGallery, { type GalleryItem } from "@/components/ShowcaseGallery";
 import {
   Github,
   Heart,
   ShieldCheck,
-  Sparkles,
   Download,
   Share2,
   Star,
   Check,
   X,
   ScanSearch,
-  Cpu,
   Layers,
   Zap,
   Archive,
-  Trash2,
-  Rocket,
-  Cloud,
-  MonitorSmartphone,
+  ArrowRight,
+  BookOpen,
+  AlertTriangle,
+  Lock,
+  Send,
+  Quote,
 } from "lucide-react";
 import { FaGooglePlay } from "react-icons/fa";
 import { SiFdroid } from "react-icons/si";
 
-const formats = [
-  { name: "APK", desc: "Standard packages, .apk.1 browser downloads & octet-stream shares" },
-  { name: "APKS", desc: "Split APK bundles with manual split merging & selector" },
-  { name: "XAPK", desc: "Compressed game bundles with automatic Android/obb placement" },
-  { name: "APKM", desc: "APKMirror bundles, ZIP archives & newer-SDK fallback parsing" },
+const phoneScreenshots: GalleryItem[] = [
+  {
+    src: "/images/phoneScreenshots/1.jpg",
+    alt: "Universal Installer v2.3.1 Install Package screen with Warm Ivory Material 3 Expressive UI",
+    label: "Install Package",
+    width: 720,
+    height: 1544,
+  },
+  {
+    src: "/images/phoneScreenshots/2.jpg",
+    alt: "Manage apps tab showing user, system, disabled, and blocked filters",
+    label: "Manage Apps",
+    width: 720,
+    height: 1544,
+  },
+  {
+    src: "/images/phoneScreenshots/3.jpg",
+    alt: "App action sheet with Extract, APK Inspector, AppShield, QuickDrop, Send to TV, and APKMirror",
+    label: "App Actions",
+    width: 720,
+    height: 1544,
+  },
+  {
+    src: "/images/phoneScreenshots/4.jpg",
+    alt: "APK Inspector overview showing 16 KB Ready badge, APK size breakdown, and SDK levels",
+    label: "APK Inspector",
+    width: 720,
+    height: 1544,
+  },
+  {
+    src: "/images/phoneScreenshots/5.jpg",
+    alt: "Security tab with AppShield scan, manifest security flags, 16 KB page size check, and Exodus trackers",
+    label: "Security & 16 KB Check",
+    width: 720,
+    height: 1544,
+  },
+  {
+    src: "/images/phoneScreenshots/6.jpg",
+    alt: "Signature tab with v2/v3 signing schemes and SHA-256, SHA-1, and MD5 certificate fingerprints",
+    label: "Signing Certificate",
+    width: 720,
+    height: 1544,
+  },
+  {
+    src: "/images/phoneScreenshots/7.jpg",
+    alt: "Decoded AndroidManifest.xml viewer with search, wrap, copy, and save controls",
+    label: "Manifest Viewer",
+    width: 720,
+    height: 1544,
+  },
+  {
+    src: "/images/phoneScreenshots/8.jpg",
+    alt: "Settings screen with App Theme, Installer settings, Profiles, and Security & Lock",
+    label: "Settings & Profiles",
+    width: 720,
+    height: 1544,
+  },
 ];
 
-const features = [
+const tvScreenshots: GalleryItem[] = [
   {
-    title: "Deep APK Analyzer & Inspector",
-    desc: "Decoded AndroidManifest.xml viewer (search, copy, save .xml), v1–v4 certificate details, tech stack & DEX/native/resource size breakdown.",
-    icon: <ScanSearch className="w-5 h-5" />,
+    src: "/images/tvScreenshots/1_wireless_receive.png",
+    alt: "Android TV wireless receive screen with QR code and pairing code",
+    label: "Wireless Receive & QR",
+    width: 1920,
+    height: 1080,
   },
   {
-    title: "16 KB Page Size Checker",
-    desc: "Verify 64-bit native .so ELF alignment inside any package or installed app for modern Android 15 and Android 16 devices.",
-    icon: <Cpu className="w-5 h-5" />,
+    src: "/images/tvScreenshots/2_local_apks.png",
+    alt: "Android TV local APK browser with D-pad focus highlight",
+    label: "Local APK Browser",
+    width: 1920,
+    height: 1080,
   },
   {
-    title: "AppShield 650 MB & VirusTotal",
-    desc: "Fast MD5 & SHA-256 hash lookup, deep bundle scans up to 650 MB, 0–100 safety score, Exodus tracker scan, manifest flags & false-positive reporting.",
-    icon: <ShieldCheck className="w-5 h-5" />,
+    src: "/images/tvScreenshots/3_install_details.png",
+    alt: "Android TV package install details showing version, size, min SDK, and target SDK",
+    label: "Install Details",
+    width: 1920,
+    height: 1080,
   },
   {
-    title: "Split APK & Auto Game OBB",
-    desc: "Handles .apks, .xapk, .apkm, .apk.1, manual split merging, newer-SDK fallback parsing & automatic Android/obb placement.",
-    icon: <Layers className="w-5 h-5" />,
+    src: "/images/tvScreenshots/4_app_manager.png",
+    alt: "Android TV app manager with search, filters, and extract APK action",
+    label: "TV App Manager",
+    width: 1920,
+    height: 1080,
+  },
+];
+
+const wearScreenshots: GalleryItem[] = [
+  {
+    src: "/images/wearScreenshots/1.png",
+    alt: "Wear OS APK Queue showing received smartwatch and phone packages",
+    label: "APK Queue",
+    width: 454,
+    height: 454,
   },
   {
-    title: "Silent Installs & Mode Controls",
-    desc: "System, Shizuku (+ Porter bridge), Root & Dhizuku with downgrade, low-SDK bypass, permission grants, custom source (-i) & Android 15+ Stall Watchdog.",
-    icon: <Zap className="w-5 h-5" />,
+    src: "/images/wearScreenshots/2.png",
+    alt: "Wear OS install screen for a watch app package",
+    label: "Watch App Install",
+    width: 454,
+    height: 454,
   },
   {
-    title: "APK Extractor & Clean Backups",
-    desc: "1-tap APK backup & restore straight to Downloads via MediaStore/SAF — no All-Files Access permission required.",
-    icon: <Archive className="w-5 h-5" />,
+    src: "/images/wearScreenshots/3.png",
+    alt: "Wear OS warning badge for phone-only APK packages",
+    label: "Compatibility Warning",
+    width: 454,
+    height: 454,
   },
   {
-    title: "App Manager & Debloater",
-    desc: "Filter user/system apps, batch uninstall, export debloat lists & submit eligible local backups to APKMirror with duplicate-check history.",
-    icon: <Trash2 className="w-5 h-5" />,
-  },
-  {
-    title: "8× Multi-Connection Downloader",
-    desc: "Paste any APK or XAPK URL for dynamic multi-threaded downloads (1×/2×/4×/8×), parallel queues & Pause/Resume.",
-    icon: <Rocket className="w-5 h-5" />,
-  },
-  {
-    title: "Quick Drop & Wi-Fi LAN Share",
-    desc: "Share packages wirelessly between Phone, Android TV & Wear OS via 6-digit PIN or local browser dashboard.",
-    icon: <Share2 className="w-5 h-5" />,
-  },
-  {
-    title: "Cloud Sync & Installer Profiles",
-    desc: "1-tap Email OTP sync across devices and reusable per-app installer profiles for your favorite flags and sources.",
-    icon: <Cloud className="w-5 h-5" />,
-  },
-  {
-    title: "Material 3 Expressive UI",
-    desc: "Fluid spring animations, ShortNavigationBar, Warm Ivory light theme & a 100% ad-free core experience.",
-    icon: <Sparkles className="w-5 h-5" />,
-  },
-  {
-    title: "Phone, Android TV & Wear OS",
-    desc: "Native D-pad TV UI, Wear OS smartwatch companion & targeted multi-user profile installs (Work, Clone, all users).",
-    icon: <MonitorSmartphone className="w-5 h-5" />,
+    src: "/images/wearScreenshots/4.png",
+    alt: "Wear OS empty queue state with phone transfer prompt",
+    label: "Ready to Receive",
+    width: 454,
+    height: 454,
   },
 ];
 
@@ -106,49 +158,54 @@ const comparison = [
   { feature: "Android TV & Wear OS Companion", universal: true, system: false, others: false },
 ];
 
-const shizuku = [
-  "Silent installs without user prompts (Shizuku, Porter bridge, Root & Dhizuku)",
-  "Mode-specific advanced controls & shell flags",
-  "Installer source spoofing (-i: Play Store, F-Droid, etc.)",
-  "Replace existing packages & allow version downgrades",
-  "Bypass low target SDK restrictions on Android 14+",
-  "Auto-grant all requested runtime permissions",
-  "Target specific user profiles (Work, Clone, all users)",
-  "Android 15+ Stall Watchdog & FGS timeout resilience",
+const featuredGuides = [
+  {
+    slug: "how-to-check-16kb-page-size-android-apk",
+    tag: "APK Inspector",
+    title: "Check 16 KB Page Size & Inspect APKs on Android 15+",
+  },
+  {
+    slug: "how-to-extract-and-backup-apk-android-no-root",
+    tag: "Backup & Manage",
+    title: "Extract & Back Up APKs Without Root (No All-Files Access)",
+  },
+  {
+    slug: "how-to-send-apk-quick-drop-and-8x-url-downloader",
+    tag: "Transfer",
+    title: "Quick Drop PIN, LAN Share & 8× URL Downloader",
+  },
 ];
 
-const screenshots = [
-  { src: "/images/phoneScreenshots/1.jpg", alt: "Universal Installer v2.3.1 Install Package screen with Warm Ivory Material 3 Expressive UI", label: "Install Package" },
-  { src: "/images/phoneScreenshots/2.jpg", alt: "Manage apps tab showing user, system, disabled, and blocked filters", label: "Manage Apps" },
-  { src: "/images/phoneScreenshots/3.jpg", alt: "App action sheet with Extract, APK Inspector, AppShield, QuickDrop, Send to TV, and APKMirror", label: "App Actions" },
-  { src: "/images/phoneScreenshots/4.jpg", alt: "APK Inspector overview showing 16 KB Ready badge, APK size breakdown, and SDK levels", label: "APK Inspector" },
-  { src: "/images/phoneScreenshots/5.jpg", alt: "Security tab with AppShield scan, manifest security flags, 16 KB page size check, and Exodus trackers", label: "Security & 16 KB Check" },
-  { src: "/images/phoneScreenshots/6.jpg", alt: "Signature tab with v2/v3 signing schemes and SHA-256, SHA-1, and MD5 certificate fingerprints", label: "Signing Certificate" },
-  { src: "/images/phoneScreenshots/7.jpg", alt: "Decoded AndroidManifest.xml viewer with search, wrap, copy, and save controls", label: "Manifest Viewer" },
-  { src: "/images/phoneScreenshots/8.jpg", alt: "Settings screen with App Theme, Installer settings, Profiles, and Security & Lock", label: "Settings & Profiles" },
-];
-
-const tvScreenshots = [
-  { src: "/images/tvScreenshots/1_wireless_receive.png", alt: "Android TV wireless receive screen with QR code and pairing code", label: "Wireless Receive & QR" },
-  { src: "/images/tvScreenshots/2_local_apks.png", alt: "Android TV local APK browser with D-pad focus highlight", label: "Local APK Browser" },
-  { src: "/images/tvScreenshots/3_install_details.png", alt: "Android TV package install details showing version, size, min SDK, and target SDK", label: "Install Details" },
-  { src: "/images/tvScreenshots/4_app_manager.png", alt: "Android TV app manager with search, filters, and extract APK action", label: "TV App Manager" },
-];
-
-const wearScreenshots = [
-  { src: "/images/wearScreenshots/1.png", alt: "Wear OS APK Queue showing received smartwatch and phone packages", label: "APK Queue" },
-  { src: "/images/wearScreenshots/2.png", alt: "Wear OS install screen for a watch app package", label: "Watch App Install" },
-  { src: "/images/wearScreenshots/3.png", alt: "Wear OS warning badge for phone-only APK packages", label: "Compatibility Warning" },
-  { src: "/images/wearScreenshots/4.png", alt: "Wear OS empty queue state with phone transfer prompt", label: "Ready to Receive" },
+const reviews = [
+  {
+    author: "Yasir Arafat",
+    quote:
+      "One of the best apps for Android users who regularly install GitHub and third-party open-source, ad-free apps. Scan with VirusTotal and safely install for the ultimate Android experience.",
+    label: "Google Play · 5★",
+  },
+  {
+    author: "Epic Gamer",
+    quote:
+      "Literally one of the best apps and installers — I use this for sideloading apps cleanly without clutter.",
+    label: "Google Play · 5★",
+  },
+  {
+    author: "Mert Yıldız",
+    quote: "It just works.",
+    label: "Google Play · 5★",
+  },
 ];
 
 const SITE_URL = "https://universal-installer.pwhs.app";
 
 async function getGitHubStars() {
   try {
-    const res = await fetch("https://api.github.com/repos/pass-with-high-score/universal-installer", {
-      next: { revalidate: 3600 },
-    });
+    const res = await fetch(
+      "https://api.github.com/repos/pass-with-high-score/universal-installer",
+      {
+        next: { revalidate: 3600 },
+      }
+    );
     const data = await res.json();
     return data.stargazers_count || "2,000+";
   } catch {
@@ -227,77 +284,115 @@ export default async function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      {/* Hero */}
-      <section className="relative overflow-hidden">
+
+      {/* Hero — Warm Ivory with Layered v2.3.1 Phone Mockups */}
+      <section className="relative overflow-hidden border-b border-[color:var(--border-subtle)]/70">
         <div
-          className="pointer-events-none absolute inset-0 -z-10 opacity-70"
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -z-10"
           style={{
             background:
-              "radial-gradient(60% 50% at 50% 0%, rgba(234,88,12,0.18), transparent 70%), radial-gradient(40% 40% at 80% 20%, rgba(59,130,246,0.12), transparent 70%)",
+              "radial-gradient(55% 45% at 75% 20%, rgba(234,88,12,0.14), transparent 70%), radial-gradient(40% 35% at 15% 10%, rgba(13,148,136,0.08), transparent 70%)",
           }}
         />
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 pt-12 pb-16 sm:px-6 sm:pt-24 sm:pb-28 md:grid-cols-2 md:items-center">
+        <div className="mx-auto grid max-w-6xl gap-12 px-4 pt-12 pb-16 sm:px-6 sm:pt-16 sm:pb-24 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
           <div className="flex flex-col items-start">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[color:var(--brand)]/30 bg-[color:var(--brand-soft)] px-3 py-1 text-xs font-medium text-[color:var(--brand-dark)] dark:text-orange-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--brand)]" />
-              v2.3 · Phone · Android TV · Wear OS · 100% Ad-Free
-            </span>
-            <h1 className="mt-5 text-[2.5rem] font-semibold leading-[1.1] tracking-tight text-zinc-900 sm:text-5xl md:text-6xl dark:text-white font-display">
-              The <span className="text-[color:var(--brand)]">ad-free</span>
-              <br className="hidden sm:inline" /> APK, XAPK &amp; Split installer.
+            <a
+              href="https://github.com/pass-with-high-score/universal-installer/releases/latest"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2 rounded-full border border-orange-300/60 bg-[color:var(--brand-soft)] px-3.5 py-1.5 text-xs font-semibold text-[color:var(--brand-dark)] transition-colors hover:border-[color:var(--brand)] dark:border-orange-500/30 dark:text-orange-300"
+            >
+              <span className="h-2 w-2 rounded-full bg-[color:var(--brand)]" />
+              <span>v2.3.1 · GPL-3.0 Open Source · 100% Ad-Free</span>
+              <ArrowRight
+                size={13}
+                aria-hidden
+                className="transition-transform group-hover:translate-x-0.5"
+              />
+            </a>
+
+            <h1 className="mt-6 text-[2.4rem] font-extrabold leading-[1.06] tracking-tight text-stone-900 sm:text-5xl lg:text-[3.5rem] dark:text-stone-50 font-display">
+              Install, inspect &amp; manage
+              <span className="mt-1 block text-[color:var(--brand)]">
+                every Android package.
+              </span>
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-7 text-zinc-600 sm:text-lg sm:leading-8 dark:text-zinc-300">
-              Sideload APK, XAPK, and Split APK bundles with automatic OBB support, inspect packages with a deep APK Analyzer &amp; 16 KB checker, extract 1-tap backups, and install silently via Shizuku, Root, or Dhizuku across Phone, Android TV, and Wear OS.
+
+            <p className="mt-5 max-w-xl text-base leading-7 text-stone-600 sm:text-lg sm:leading-8 dark:text-stone-300">
+              Sideload APK, <code className="rounded bg-[color:var(--surface-high)] px-1.5 py-0.5 font-mono text-[0.9em]">.apk.1</code>, XAPK (auto OBB), and Split APKs. Run on-device 16 KB page checks &amp; Manifest inspection, extract clean backups, and install silently with Shizuku, Root, or Dhizuku.
             </p>
 
-            {/* Stats Row */}
-            <div className="mt-6 flex flex-wrap gap-x-8 gap-y-4">
-              <div className="flex flex-col">
-                <span className="text-2xl font-bold text-zinc-900 dark:text-white">350k+</span>
-                <span className="text-sm text-zinc-500 dark:text-zinc-400">Downloads</span>
-              </div>
-              <div className="flex flex-col">
-                <div className="flex items-center gap-1">
-                  <span className="text-2xl font-bold text-zinc-900 dark:text-white">4.8</span>
-                  <div className="flex text-orange-500">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} size={14} className="fill-current" />
-                    ))}
-                  </div>
+            {/* Primary CTAs */}
+            <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
+              <TrackedLink
+                href="https://play.google.com/store/apps/details?id=app.pwhs.universalinstaller"
+                eventName="click_download"
+                eventParams={{ platform: "play_store", source: "hero" }}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-full bg-stone-900 px-7 text-sm font-bold text-white shadow-md transition-all hover:bg-black hover:scale-[1.02] active:scale-[0.98] sm:w-auto dark:bg-stone-50 dark:text-stone-950 dark:hover:bg-white"
+              >
+                <FaGooglePlay size={16} aria-hidden />
+                Get on Google Play
+              </TrackedLink>
+              <TrackedLink
+                href="https://github.com/pass-with-high-score/universal-installer/releases/latest"
+                eventName="click_download"
+                eventParams={{ platform: "github", source: "hero" }}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[color:var(--brand)] px-6 text-sm font-bold text-white shadow-md transition-all hover:bg-[color:var(--brand-dark)] hover:scale-[1.02] active:scale-[0.98] sm:w-auto"
+              >
+                <Github size={17} aria-hidden />
+                GitHub APK &amp; TV
+              </TrackedLink>
+            </div>
+
+            <Link
+              href="/tools/apk-analyzer"
+              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-stone-600 transition-colors hover:text-[color:var(--brand)] dark:text-stone-400"
+            >
+              <ScanSearch size={15} aria-hidden />
+              Try browser APK Analyzer (no upload)
+              <ArrowRight size={14} aria-hidden />
+            </Link>
+
+            {/* Trust Stats Bar */}
+            <div className="mt-8 grid w-full max-w-lg grid-cols-2 gap-4 rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface)]/80 p-4 shadow-sm backdrop-blur-sm sm:grid-cols-4">
+              <div>
+                <div className="text-xl font-extrabold text-stone-900 font-display dark:text-stone-50">
+                  350k+
                 </div>
-                <span className="text-sm text-zinc-500 dark:text-zinc-400">Play Store Rating (650+)</span>
+                <div className="text-xs text-stone-500 dark:text-stone-400">Downloads</div>
               </div>
-              <div className="flex flex-col">
-                <span className="text-2xl font-bold text-zinc-900 dark:text-white">{stars}</span>
-                <span className="text-sm text-zinc-500 dark:text-zinc-400">GitHub Stars</span>
+              <div>
+                <div className="flex items-center gap-1 text-xl font-extrabold text-stone-900 font-display dark:text-stone-50">
+                  4.8
+                  <Star size={14} className="fill-orange-500 text-orange-500" aria-hidden />
+                </div>
+                <div className="text-xs text-stone-500 dark:text-stone-400">650+ ratings</div>
+              </div>
+              <div>
+                <div className="text-xl font-extrabold text-stone-900 font-display dark:text-stone-50">
+                  {stars}
+                </div>
+                <div className="text-xs text-stone-500 dark:text-stone-40">GitHub Stars</div>
+              </div>
+              <div>
+                <div className="text-xl font-extrabold text-teal-600 font-display dark:text-teal-400">
+                  0 Ads
+                </div>
+                <div className="text-xs text-stone-500 dark:text-stone-400">Always clean</div>
               </div>
             </div>
 
-            <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
-              <TrackedLink
-                href="#download"
-                eventName="click_get_installer"
-                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[color:var(--brand)] px-8 text-base font-medium text-white shadow-sm transition-all hover:bg-[color:var(--brand-dark)] hover:scale-105 active:scale-95 sm:w-auto"
-              >
-                <Download size={18} aria-hidden />
-                Get Universal Installer
-              </TrackedLink>
-              <TrackedLink
-                href="https://github.com/pass-with-high-score/universal-installer"
-                eventName="click_source_code"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-black/10 bg-white px-6 text-base font-medium text-zinc-900 hover:border-black/20 transition-all hover:scale-105 active:scale-95 sm:w-auto dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-white/25"
-              >
-                <Github size={18} aria-hidden />
-                Source Code
-              </TrackedLink>
-            </div>
-            <div className="mt-6 flex flex-wrap gap-2">
+            {/* Format Chips */}
+            <div className="mt-5 flex flex-wrap gap-1.5">
               {["APK", ".apk.1", "APKS", "XAPK", "APKM", "OBB", "ZIP"].map((label) => (
                 <span
                   key={label}
-                  className="rounded-full border border-black/10 bg-white px-3 py-1 text-xs font-medium text-zinc-700 dark:border-white/10 dark:bg-white/5 dark:text-zinc-200"
+                  className="rounded-full border border-[color:var(--border-subtle)] bg-[color:var(--surface)] px-3 py-1 text-xs font-semibold text-stone-600 dark:text-stone-300"
                 >
                   {label}
                 </span>
@@ -305,138 +400,418 @@ export default async function Home() {
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-md">
-            <div className="absolute -inset-6 -z-10 rounded-[2rem] bg-gradient-to-br from-[color:var(--brand)]/20 via-transparent to-[color:var(--accent)]/20 blur-2xl" />
-            <div className="overflow-hidden rounded-3xl border border-black/5 bg-white shadow-xl dark:border-white/10 dark:bg-zinc-900">
+          {/* Right Column: Layered Real v2.3.1 Phone Mockups */}
+          <div className="relative mx-auto flex w-full max-w-[460px] items-center justify-center py-4 lg:py-0">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-6 -z-10 rounded-full bg-gradient-to-tr from-[color:var(--brand)]/25 via-amber-400/15 to-teal-400/15 blur-3xl"
+            />
+
+            {/* Left peek frame */}
+            <div className="hidden sm:block absolute left-0 top-10 w-[180px] -rotate-6 overflow-hidden rounded-[1.8rem] bg-stone-900 p-1.5 opacity-95 shadow-2xl ring-1 ring-black/15 transition-transform duration-500 hover:-rotate-3 dark:bg-stone-800 dark:ring-white/10">
               <Image
-                src="/images/featureGraphic.png"
-                alt="Universal Installer feature graphic"
-                width={1024}
-                height={500}
-                className="h-auto w-full"
+                src="/images/phoneScreenshots/5.jpg"
+                alt="Universal Installer security flags and 16 KB page size ready check"
+                width={720}
+                height={1544}
+                className="h-auto w-full rounded-[1.45rem]"
                 priority
               />
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Download */}
-      <section id="download" className="mx-auto max-w-6xl px-4 py-12 scroll-mt-20 sm:px-6 sm:py-24">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display">Get Universal Installer</h2>
-          <p className="mt-4 text-lg text-zinc-600 dark:text-zinc-400">Available across all your Android devices — Phone, Tablet, Wear OS &amp; TV.</p>
-        </div>
-        <div className="mx-auto max-w-2xl">
-          <div className="flex flex-col rounded-3xl border-2 border-[color:var(--brand)] bg-white p-8 dark:bg-zinc-950 shadow-xl relative overflow-hidden group sm:p-10">
-            <div className="absolute top-0 right-0 bg-[color:var(--brand)] text-white text-[10px] font-bold px-3 py-1 rounded-bl-xl uppercase tracking-widest">All Platforms</div>
-            <h3 className="text-2xl font-bold sm:text-3xl font-display">Phone, Tablet, Wear OS &amp; TV</h3>
-            <p className="mt-2 text-zinc-600 dark:text-zinc-400">One unified installer tailored for touchscreens, smartwatches, and big TV screens.</p>
-            <div className="mt-6 flex-1">
-              <ul className="grid gap-3 sm:grid-cols-2">
-                <li className="flex items-center gap-2 text-sm text-zinc-700 dark:text-zinc-300">
-                  <Check size={18} className="text-green-500 shrink-0" /> Phone, Tablet &amp; Wear OS on Google Play
-                </li>
-                <li className="flex items-center gap-2 text-sm text-zinc-700 dark:text-zinc-300">
-                  <Check size={18} className="text-green-500 shrink-0" /> Android TV &amp; D-Pad navigation
-                </li>
-                <li className="flex items-center gap-2 text-sm text-zinc-700 dark:text-zinc-300">
-                  <Check size={18} className="text-green-500 shrink-0" /> Shizuku, Porter, Root &amp; Dhizuku
-                </li>
-                <li className="flex items-center gap-2 text-sm text-zinc-700 dark:text-zinc-300">
-                  <Check size={18} className="text-green-500 shrink-0" /> APK Analyzer, 16 KB Checker &amp; Manifest Viewer
-                </li>
-                <li className="flex items-center gap-2 text-sm text-zinc-700 dark:text-zinc-300">
-                  <Check size={18} className="text-green-500 shrink-0" /> AppShield 650 MB &amp; VirusTotal Security
-                </li>
-                <li className="flex items-center gap-2 text-sm text-zinc-700 dark:text-zinc-300">
-                  <Check size={18} className="text-green-500 shrink-0" /> 1-Tap APK Extractor (No All-Files Access)
-                </li>
-                <li className="flex items-center gap-2 text-sm text-zinc-700 dark:text-zinc-300 sm:col-span-2">
-                  <Check size={18} className="text-green-500 shrink-0" /> 100% Ad-Free · Material 3 Expressive UI
-                </li>
-              </ul>
+            {/* Right peek frame */}
+            <div className="hidden sm:block absolute right-0 top-14 w-[180px] rotate-6 overflow-hidden rounded-[1.8rem] bg-stone-900 p-1.5 opacity-95 shadow-2xl ring-1 ring-black/15 transition-transform duration-500 hover:rotate-3 dark:bg-stone-800 dark:ring-white/10">
+              <Image
+                src="/images/phoneScreenshots/7.jpg"
+                alt="Universal Installer decoded AndroidManifest.xml viewer"
+                width={720}
+                height={1544}
+                className="h-auto w-full rounded-[1.45rem]"
+                priority
+              />
             </div>
-            <div className="mt-8 flex flex-col gap-3">
-              <TrackedLink
-                href="https://play.google.com/store/apps/details?id=app.pwhs.universalinstaller"
-                eventName="click_download"
-                eventParams={{ platform: "play_store", device: "android" }}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-zinc-900 text-white font-bold transition-all hover:bg-black hover:scale-[1.01] active:scale-[0.99] dark:bg-white dark:text-zinc-900 text-base"
-              >
-                <FaGooglePlay size={18} />
-                Get it on Google Play
-              </TrackedLink>
-              <TrackedLink
-                href="https://github.com/pass-with-high-score/universal-installer/releases/latest"
-                eventName="click_download"
-                eventParams={{ platform: "github", device: "android" }}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[color:var(--brand)] text-white font-bold transition-all hover:bg-[color:var(--brand-dark)] hover:scale-[1.01] active:scale-[0.99] text-base"
-              >
-                <Github size={18} />
-                GitHub Releases (APK, TV &amp; Wear OS)
-              </TrackedLink>
-              <div className="grid grid-cols-2 gap-3">
-                <TrackedLink
-                  href="https://f-droid.org/packages/app.pwhs.universalinstaller"
-                  eventName="click_download"
-                  eventParams={{ platform: "fdroid", device: "android" }}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-zinc-200 dark:border-zinc-800 font-semibold text-sm transition-all hover:bg-zinc-50 dark:hover:bg-zinc-900"
-                >
-                  <SiFdroid size={16} className="text-[#3F6AA1]" />
-                  F-Droid
-                </TrackedLink>
-                <TrackedLink
-                  href="https://apt.izzysoft.de/fdroid/index/apk/app.pwhs.universalinstaller"
-                  eventName="click_download"
-                  eventParams={{ platform: "izzyondroid", device: "android" }}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-zinc-200 dark:border-zinc-800 font-semibold text-sm transition-all hover:bg-zinc-50 dark:hover:bg-zinc-900"
-                >
-                  <Download size={16} />
-                  IzzyOnDroid
-                </TrackedLink>
+
+            {/* Center primary device */}
+            <div className="relative z-10 w-[245px] sm:w-[258px] overflow-hidden rounded-[2.2rem] bg-stone-950 p-2 shadow-[0_28px_70px_-15px_rgba(28,25,23,0.45)] ring-1 ring-white/15">
+              <Image
+                src="/images/phoneScreenshots/1.jpg"
+                alt="Universal Installer v2.3.1 Warm Ivory home screen"
+                width={720}
+                height={1544}
+                className="h-auto w-full rounded-[1.75rem]"
+                priority
+              />
+            </div>
+
+            {/* Floating highlight badges */}
+            <div className="hidden sm:flex absolute -left-2 bottom-10 z-20 items-center gap-2 rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface)]/95 px-3.5 py-2 shadow-lg backdrop-blur">
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-teal-500/15 text-teal-600 dark:text-teal-400">
+                <Check size={15} strokeWidth={3} aria-hidden />
+              </span>
+              <div className="leading-tight">
+                <div className="text-xs font-bold text-stone-900 dark:text-stone-50">
+                  16 KB Page Ready
+                </div>
+                <div className="text-[10px] text-stone-500 dark:text-stone-400">
+                  Android 15 &amp; 16 check
+                </div>
+              </div>
+            </div>
+
+            <div className="hidden sm:flex absolute -right-2 bottom-20 z-20 items-center gap-2 rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface)]/95 px-3.5 py-2 shadow-lg backdrop-blur">
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[color:var(--brand-soft)] text-[color:var(--brand)]">
+                <ShieldCheck size={15} aria-hidden />
+              </span>
+              <div className="leading-tight">
+                <div className="text-xs font-bold text-stone-900 dark:text-stone-50">
+                  AppShield 650 MB
+                </div>
+                <div className="text-[10px] text-stone-500 dark:text-stone-400">
+                  MD5 &amp; SHA-256 · 0 Ads
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Comparison Table */}
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-24">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display">Universal vs. The Others</h2>
-          <p className="mt-4 text-lg text-zinc-600 dark:text-zinc-400">Why power users choose Universal Installer.</p>
+      {/* Bento Feature Highlights */}
+      <section id="features" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24">
+        <div className="max-w-2xl">
+          <span className="text-xs font-bold uppercase tracking-widest text-[color:var(--brand)]">
+            What&apos;s inside v2.3.1
+          </span>
+          <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-stone-900 sm:text-4xl dark:text-stone-50 font-display">
+            Everything you need to install, inspect &amp; manage apps.
+          </h2>
+          <p className="mt-3 text-base text-stone-600 dark:text-stone-400">
+            Designed to replace clunky installers, bloated extractors, and separate inspection tools with one fast, ad-free toolkit.
+          </p>
         </div>
-        <div className="overflow-x-auto rounded-3xl border border-black/5 bg-white shadow-sm dark:border-white/10 dark:bg-zinc-950">
-          <table className="w-full text-left border-collapse">
+
+        <div className="mt-10 grid gap-5 lg:grid-cols-12">
+          {/* Card 1: Deep APK Inspector (7 cols) */}
+          <div className="lg:col-span-7 flex flex-col justify-between rounded-3xl border border-[color:var(--border-subtle)] bg-[color:var(--surface)] p-7 shadow-sm transition-all hover:border-orange-300 dark:hover:border-orange-500/40">
+            <div>
+              <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[color:var(--brand-soft)] text-[color:var(--brand)]">
+                <ScanSearch size={22} aria-hidden />
+              </div>
+              <h3 className="mt-5 text-xl font-bold tracking-tight text-stone-900 sm:text-2xl font-display dark:text-stone-50">
+                Deep APK Inspector &amp; 16 KB Page Size Checker
+              </h3>
+              <p className="mt-2.5 text-sm leading-6 text-stone-600 sm:text-base dark:text-stone-300">
+                Inspect any package or installed app before you trust it. Read, search, copy, and save decoded <code className="rounded bg-[color:var(--surface-high)] px-1.5 py-0.5 font-mono text-xs">AndroidManifest.xml</code> files, verify 64-bit <code className="rounded bg-[color:var(--surface-high)] px-1.5 py-0.5 font-mono text-xs">.so</code> ELF alignment for Android 15/16, audit Exodus trackers, and inspect v1–v4 signing certificates.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {["16 KB Ready", "AndroidManifest.xml", "v1–v4 Certs", "Exodus Trackers", "Size Breakdown"].map(
+                  (chip) => (
+                    <span
+                      key={chip}
+                      className="rounded-full bg-[color:var(--surface-soft)] px-3 py-1 text-xs font-semibold text-stone-700 dark:text-stone-200"
+                    >
+                      {chip}
+                    </span>
+                  )
+                )}
+              </div>
+            </div>
+            <Link
+              href="/guide#inspector"
+              className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[color:var(--brand)] hover:underline"
+            >
+              Read Inspector guide
+              <ArrowRight size={15} aria-hidden />
+            </Link>
+          </div>
+
+          {/* Card 2: Split APKs & Auto OBB (5 cols) */}
+          <div className="lg:col-span-5 flex flex-col justify-between rounded-3xl border border-[color:var(--border-subtle)] bg-gradient-to-br from-[color:var(--brand-soft)]/70 to-[color:var(--surface)] p-7 shadow-sm dark:from-[#2d1609]/60">
+            <div>
+              <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[color:var(--brand)] text-white">
+                <Layers size={22} aria-hidden />
+              </div>
+              <h3 className="mt-5 text-xl font-bold tracking-tight text-stone-900 font-display dark:text-stone-50">
+                Split APKs, .apk.1 &amp; Auto Game OBB
+              </h3>
+              <p className="mt-2.5 text-sm leading-6 text-stone-600 dark:text-stone-300">
+                Seamless handling for standard APKs, browser-renamed <code className="rounded bg-[color:var(--surface)]/80 px-1 py-0.5 font-mono text-xs">.apk.1</code>, <code className="rounded bg-[color:var(--surface)]/80 px-1 py-0.5 font-mono text-xs">octet-stream</code> shares, APKS, XAPK, APKM, and ZIP archives — with manual split merging, newer-SDK fallback parsing, and automatic <code className="rounded bg-[color:var(--surface)]/80 px-1 py-0.5 font-mono text-xs">Android/obb</code> placement.
+              </p>
+            </div>
+            <div className="mt-5 flex flex-wrap gap-1.5">
+              {["APK", ".apk.1", "APKS", "XAPK + OBB", "APKM"].map((fmt) => (
+                <span
+                  key={fmt}
+                  className="rounded-lg border border-orange-300/60 bg-[color:var(--surface)] px-2.5 py-1 font-mono text-[11px] font-bold text-[color:var(--brand-dark)] dark:border-orange-500/30 dark:text-orange-300"
+                >
+                  {fmt}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Card 3: AppShield 650 MB & VirusTotal (5 cols) */}
+          <div className="lg:col-span-5 flex flex-col justify-between rounded-3xl border border-[color:var(--border-subtle)] bg-[color:var(--surface)] p-7 shadow-sm transition-all hover:border-teal-400/60">
+            <div>
+              <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-500/15 text-teal-600 dark:text-teal-400">
+                <ShieldCheck size={22} aria-hidden />
+              </div>
+              <h3 className="mt-5 text-xl font-bold tracking-tight text-stone-900 font-display dark:text-stone-50">
+                AppShield 650 MB &amp; VirusTotal Security
+              </h3>
+              <p className="mt-2.5 text-sm leading-6 text-stone-600 dark:text-stone-300">
+                Instant MD5 &amp; SHA-256 hash lookups plus deep bundle scanning up to 650 MB with a 0–100 safety score, corrupted APK pre-checks, transparent false-positive reporting, and optional BYO VirusTotal API key.
+              </p>
+            </div>
+            <Link
+              href="/guide#virustotal"
+              className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700 hover:underline dark:text-teal-400"
+            >
+              How scanning works
+              <ArrowRight size={15} aria-hidden />
+            </Link>
+          </div>
+
+          {/* Card 4: Privileged Silent Installs (7 cols) */}
+          <div className="lg:col-span-7 flex flex-col justify-between rounded-3xl border border-[color:var(--border-subtle)] bg-stone-900 p-7 text-stone-100 shadow-md dark:border-stone-800 dark:bg-[#161412]">
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-orange-500/20 text-orange-400">
+                  <Zap size={22} aria-hidden />
+                </div>
+                <span className="rounded-full border border-orange-400/30 bg-orange-500/10 px-3 py-1 text-xs font-semibold text-orange-300">
+                  Shizuku · Porter · Root · Dhizuku
+                </span>
+              </div>
+              <h3 className="mt-5 text-xl font-bold tracking-tight text-white sm:text-2xl font-display">
+                Silent installs &amp; Android 15+ resilience
+              </h3>
+              <p className="mt-2.5 text-sm leading-6 text-stone-300 sm:text-base">
+                Skip repetitive prompts and unlock mode-specific shell flags. Save per-app presets into <strong>Installer Profiles</strong> for one-tap updates, while the built-in <strong>Stall Watchdog</strong> keeps long Android 15+ installs moving.
+              </p>
+              <div className="mt-5 grid gap-2 text-xs text-stone-300 sm:grid-cols-2">
+                {[
+                  "Installer source spoofing (-i)",
+                  "Allow version downgrades",
+                  "Bypass low target SDK (Android 14+)",
+                  "Auto-grant runtime permissions",
+                  "Work, Clone & multi-user targets",
+                  "Android 15+ FGS timeout handling",
+                ].map((item) => (
+                  <div key={item} className="flex items-center gap-2">
+                    <Check size={14} className="shrink-0 text-orange-400" aria-hidden />
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Card 5: APK Extractor & Debloater (6 cols) */}
+          <div className="lg:col-span-6 rounded-3xl border border-[color:var(--border-subtle)] bg-[color:var(--surface)] p-7 shadow-sm transition-all hover:border-orange-300 dark:hover:border-orange-500/40">
+            <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[color:var(--surface-soft)] text-stone-800 dark:text-stone-100">
+              <Archive size={22} aria-hidden />
+            </div>
+            <h3 className="mt-5 text-xl font-bold tracking-tight text-stone-900 font-display dark:text-stone-50">
+              1-Tap APK Extractor, Backup &amp; Debloater
+            </h3>
+            <p className="mt-2.5 text-sm leading-6 text-stone-600 dark:text-stone-300">
+              Back up installed apps and split bundles straight to <code className="rounded bg-[color:var(--surface-high)] px-1 py-0.5 font-mono text-xs">Downloads</code> via MediaStore &amp; SAF — zero All-Files Access needed. Filter user/system apps cleanly, batch uninstall, export debloat lists, and submit eligible local backups to APKMirror with duplicate-check history.
+            </p>
+          </div>
+
+          {/* Card 6: Quick Drop & 8x URL Downloader (6 cols) */}
+          <div className="lg:col-span-6 rounded-3xl border border-[color:var(--border-subtle)] bg-[color:var(--surface)] p-7 shadow-sm transition-all hover:border-orange-300 dark:hover:border-orange-500/40">
+            <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[color:var(--surface-soft)] text-stone-800 dark:text-stone-100">
+              <Share2 size={22} aria-hidden />
+            </div>
+            <h3 className="mt-5 text-xl font-bold tracking-tight text-stone-900 font-display dark:text-stone-50">
+              Quick Drop, Wi-Fi LAN Share &amp; 8× URL Downloader
+            </h3>
+            <p className="mt-2.5 text-sm leading-6 text-stone-600 dark:text-stone-300">
+              Transfer packages wirelessly across Phone, Android TV, and Wear OS with an auto-expiring 6-digit PIN or local browser dashboard. Download direct links faster with dynamic 1×/2×/4×/8× multi-connection splitting, parallel queues, Pause/Resume, and optional 1-tap Cloud Sync.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive Platform Showcase */}
+      <section className="border-y border-[color:var(--border-subtle)] bg-[color:var(--surface-soft)]/55 py-16 sm:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="text-xs font-bold uppercase tracking-widest text-[color:var(--brand)]">
+              Real App Screenshots
+            </span>
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-stone-900 sm:text-4xl dark:text-stone-50 font-display">
+              Built for Phone, Android TV &amp; Wear OS.
+            </h2>
+            <p className="mt-3 text-base text-stone-600 dark:text-stone-400">
+              Warm Ivory Material 3 Expressive UI on phones, a 10-foot D-pad rail on TV, and a crisp AMOLED companion on Wear OS.
+            </p>
+          </div>
+
+          <div className="mt-10">
+            <ShowcaseGallery
+              phone={phoneScreenshots}
+              tv={tvScreenshots}
+              wear={wearScreenshots}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Free Web Tools & Guides Spotlight */}
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+        <div className="grid gap-6 lg:grid-cols-2">
+          {/* Browser APK Analyzer Card */}
+          <div className="flex flex-col justify-between rounded-3xl border border-[color:var(--border-subtle)] bg-gradient-to-br from-orange-50 via-[color:var(--surface)] to-amber-50 p-7 sm:p-8 shadow-sm dark:from-[#2d1609]/60 dark:via-[color:var(--surface)] dark:to-stone-900">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[color:var(--brand)]/10 px-3 py-1 text-xs font-bold text-[color:var(--brand)]">
+                <Lock size={12} aria-hidden />
+                100% Client-Side · Zero Upload
+              </span>
+              <h3 className="mt-4 text-2xl font-extrabold tracking-tight text-stone-900 font-display dark:text-stone-50">
+                Try APK Analyzer right in your browser
+              </h3>
+              <p className="mt-2.5 text-sm leading-6 text-stone-600 sm:text-base dark:text-stone-300">
+                Drop any <code className="rounded bg-black/5 px-1.5 py-0.5 font-mono text-xs dark:bg-white/10">.apk</code> or split bundle to check package ID, minSdk/targetSdk, CPU ABIs, and permissions — parsed locally in JavaScript without leaving your device.
+              </p>
+            </div>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                href="/tools/apk-analyzer"
+                className="inline-flex h-11 items-center gap-2 rounded-full bg-[color:var(--brand)] px-6 text-sm font-bold text-white shadow-sm transition-all hover:bg-[color:var(--brand-dark)] active:scale-95"
+              >
+                <ScanSearch size={16} aria-hidden />
+                Open APK Analyzer
+              </Link>
+              <Link
+                href="/errors"
+                className="inline-flex h-11 items-center gap-2 rounded-full border border-[color:var(--border-subtle)] bg-[color:var(--surface)] px-5 text-sm font-semibold text-stone-800 transition-colors hover:border-stone-400 dark:text-stone-200"
+              >
+                <AlertTriangle size={15} aria-hidden />
+                10 Install Error Fixes
+              </Link>
+            </div>
+          </div>
+
+          {/* Featured Guides Card */}
+          <div className="flex flex-col justify-between rounded-3xl border border-[color:var(--border-subtle)] bg-[color:var(--surface)] p-7 sm:p-8 shadow-sm">
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+                <BookOpen size={14} aria-hidden />
+                Featured Guides
+              </span>
+              <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-stone-900 font-display dark:text-stone-50">
+                Step-by-step sideloading playbooks
+              </h3>
+              <ul className="mt-4 divide-y divide-[color:var(--border-subtle)]">
+                {featuredGuides.map((g) => (
+                  <li key={g.slug}>
+                    <Link
+                      href={`/blog/${g.slug}`}
+                      className="group flex items-center justify-between gap-3 py-3 text-sm"
+                    >
+                      <div className="min-w-0">
+                        <span className="text-[11px] font-bold uppercase tracking-wide text-[color:var(--brand)]">
+                          {g.tag}
+                        </span>
+                        <p className="truncate font-semibold text-stone-800 transition-colors group-hover:text-[color:var(--brand)] dark:text-stone-200">
+                          {g.title}
+                        </p>
+                      </div>
+                      <ArrowRight
+                        size={16}
+                        aria-hidden
+                        className="shrink-0 text-stone-400 transition-transform group-hover:translate-x-1 group-hover:text-[color:var(--brand)]"
+                      />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <Link
+              href="/blog"
+              className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[color:var(--brand)] hover:underline"
+            >
+              Browse all 12 guides
+              <ArrowRight size={15} aria-hidden />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Comparison Table */}
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="text-3xl font-extrabold tracking-tight text-stone-900 sm:text-4xl font-display dark:text-stone-50">
+            Universal vs. System vs. Others
+          </h2>
+          <p className="mt-3 text-base text-stone-600 dark:text-stone-400">
+            Why 350,000+ users pick Universal Installer over ad-heavy alternatives.
+          </p>
+        </div>
+        <div className="mt-10 overflow-x-auto rounded-3xl border border-[color:var(--border-subtle)] bg-[color:var(--surface)] shadow-sm">
+          <table className="w-full min-w-[540px] border-collapse text-left">
             <thead>
-              <tr className="border-b border-black/5 dark:border-white/10">
-                <th className="px-6 py-4 font-semibold">Features</th>
-                <th className="px-6 py-4 font-semibold text-[color:var(--brand)]">Universal</th>
-                <th className="px-6 py-4 font-semibold opacity-50">System</th>
-                <th className="px-6 py-4 font-semibold opacity-50">Others</th>
+              <tr className="border-b border-[color:var(--border-subtle)]">
+                <th className="px-6 py-4 text-sm font-bold text-stone-700 dark:text-stone-200">
+                  Capability
+                </th>
+                <th className="bg-[color:var(--brand-soft)]/60 px-6 py-4 text-center text-sm font-extrabold text-[color:var(--brand-dark)] dark:bg-orange-500/15 dark:text-orange-300">
+                  Universal
+                </th>
+                <th className="px-6 py-4 text-center text-sm font-semibold text-stone-500">
+                  System
+                </th>
+                <th className="px-6 py-4 text-center text-sm font-semibold text-stone-500">
+                  Others
+                </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-black/5 dark:divide-white/10">
+            <tbody className="divide-y divide-[color:var(--border-subtle)]">
               {comparison.map((item) => (
-                <tr key={item.feature} className="hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors">
-                  <td className="px-6 py-4 text-sm font-medium">{item.feature}</td>
-                  <td className="px-6 py-4 text-[color:var(--brand)]">
-                    {item.universal === true ? <Check size={20} /> : item.universal}
+                <tr
+                  key={item.feature}
+                  className="transition-colors hover:bg-[color:var(--surface-soft)]/50"
+                >
+                  <td className="px-6 py-3.5 text-sm font-medium text-stone-800 dark:text-stone-200">
+                    {item.feature}
                   </td>
-                  <td className="px-6 py-4 text-zinc-400">
-                    {item.system === true ? <Check size={20} /> : item.system === false ? <X size={20} className="opacity-30" /> : <span className="text-xs uppercase font-bold">{item.system}</span>}
+                  <td className="bg-[color:var(--brand-soft)]/35 px-6 py-3.5 text-center dark:bg-orange-500/10">
+                    <Check
+                      size={19}
+                      className="mx-auto text-[color:var(--brand)]"
+                      strokeWidth={2.75}
+                      aria-label="Supported"
+                    />
                   </td>
-                  <td className="px-6 py-4 text-zinc-400">
-                    {item.others === true ? <Check size={20} /> : item.others === false ? <X size={20} className="opacity-30" /> : <span className="text-xs uppercase font-bold">{item.others}</span>}
+                  <td className="px-6 py-3.5 text-center text-stone-400">
+                    {item.system === true ? (
+                      <Check size={18} className="mx-auto text-teal-600" aria-label="Supported" />
+                    ) : item.system === false ? (
+                      <X size={18} className="mx-auto opacity-35" aria-label="Not supported" />
+                    ) : (
+                      <span className="rounded-full bg-[color:var(--surface-soft)] px-2.5 py-0.5 text-[11px] font-bold uppercase text-stone-500">
+                        {item.system}
+                      </span>
+                    )}
+                  </td>
+                  <td className="px-6 py-3.5 text-center text-stone-400">
+                    {item.others === true ? (
+                      <Check size={18} className="mx-auto text-teal-600" aria-label="Supported" />
+                    ) : item.others === false ? (
+                      <X size={18} className="mx-auto opacity-35" aria-label="Not supported" />
+                    ) : (
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase ${
+                          item.others === "ads"
+                            ? "bg-red-500/10 text-red-600 dark:text-red-400"
+                            : "bg-[color:var(--surface-soft)] text-stone-500"
+                        }`}
+                      >
+                        {item.others}
+                      </span>
+                    )}
                   </td>
                 </tr>
               ))}
@@ -445,293 +820,204 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Supported formats */}
+      {/* Real Community Reviews */}
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-        <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl font-display">
-          Supported formats
-        </h2>
-        <p className="mt-2 max-w-2xl text-zinc-600 dark:text-zinc-400">
-          One installer for everything Android throws at you — including renamed downloads and newer-SDK bundles.
-        </p>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {formats.map((f) => (
-            <div
-              key={f.name}
-              className="rounded-2xl border border-black/5 bg-white p-5 dark:border-white/10 dark:bg-white/5"
-            >
-              <div className="inline-flex items-center rounded-md bg-[color:var(--brand-soft)] px-2 py-1 text-xs font-semibold text-[color:var(--brand-dark)] dark:text-orange-300">
-                {f.name}
-              </div>
-              <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-300">
-                {f.desc}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Features */}
-      <section id="features" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-12 sm:px-6 sm:py-16">
-        <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl font-display">
-          Everything you need to install, inspect &amp; manage apps
-        </h2>
-        <p className="mt-2 max-w-2xl text-zinc-600 dark:text-zinc-400">
-          Refined in v2.3 with deep APK analysis, Android 15/16 readiness, clean backups, and zero ads.
-        </p>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {features.map((f) => (
-            <div
-              key={f.title}
-              className="rounded-2xl border border-black/5 bg-white p-6 transition-all hover:border-[color:var(--brand)]/40 hover:shadow-md dark:border-white/10 dark:bg-white/5 group"
-            >
-              <div className="mb-4 text-[color:var(--brand)] transition-transform group-hover:scale-110">
-                {f.icon}
-              </div>
-              <h3 className="text-base font-semibold text-zinc-900 dark:text-white">
-                {f.title}
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-300">
-                {f.desc}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Screenshots */}
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-        <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl font-display">
-          Material 3 Expressive UI
-        </h2>
-        <p className="mt-2 max-w-2xl text-zinc-600 dark:text-zinc-400">
-          Fluid transitions, ShortNavigationBar, Warm Ivory light theme, and a crisp Orange identity across Phone, Android TV, and Wear OS.
-        </p>
-
-        {/* Phone Screenshots */}
-        <h3 className="mt-10 text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-          Phone &amp; Tablet (v2.3.1)
-        </h3>
-        <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
-          {screenshots.map((s) => (
-            <figure key={s.src} className="group flex flex-col gap-2">
-              <div className="overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm dark:border-white/10 dark:bg-zinc-900">
-                <Image
-                  src={s.src}
-                  alt={s.alt}
-                  width={720}
-                  height={1544}
-                  className="h-auto w-full transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
-              <figcaption className="text-center text-xs font-medium text-zinc-600 dark:text-zinc-400">
-                {s.label}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-
-        {/* Android TV Screenshots */}
-        <h3 className="mt-12 text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-          Android TV (10-Foot D-Pad UI)
-        </h3>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          {tvScreenshots.map((s) => (
-            <figure key={s.src} className="group flex flex-col gap-2">
-              <div className="overflow-hidden rounded-2xl border border-black/5 bg-zinc-950 shadow-sm dark:border-white/10">
-                <Image
-                  src={s.src}
-                  alt={s.alt}
-                  width={1920}
-                  height={1080}
-                  className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-              </div>
-              <figcaption className="text-center text-xs font-medium text-zinc-600 dark:text-zinc-400">
-                {s.label}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-
-        {/* Wear OS Screenshots */}
-        <h3 className="mt-12 text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-          Wear OS (Smartwatch Companion)
-        </h3>
-        <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
-          {wearScreenshots.map((s) => (
-            <figure key={s.src} className="group flex flex-col items-center gap-2">
-              <div className="w-full max-w-[220px] overflow-hidden rounded-3xl border border-black/10 bg-black shadow-sm dark:border-white/15">
-                <Image
-                  src={s.src}
-                  alt={s.alt}
-                  width={454}
-                  height={454}
-                  className="h-auto w-full transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
-              <figcaption className="text-center text-xs font-medium text-zinc-600 dark:text-zinc-400">
-                {s.label}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      {/* Privileged mode */}
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-        <div className="overflow-hidden rounded-3xl border border-black/5 bg-gradient-to-br from-[color:var(--brand-soft)] to-white p-6 sm:p-10 dark:border-white/10 dark:from-[#2a1407] dark:to-zinc-950 shadow-inner">
-          <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
-            <div className="max-w-xl">
-              <span className="inline-flex rounded-full bg-white/70 px-3 py-1 text-xs font-medium text-[color:var(--brand-dark)] dark:bg-black/30 dark:text-orange-300">
-                Shizuku · Root · Dhizuku · Porter
-              </span>
-              <h2 className="mt-4 text-2xl font-semibold tracking-tight sm:text-3xl font-display">
-                Privileged power
-              </h2>
-              <p className="mt-3 text-zinc-700 dark:text-zinc-300">
-                Enable Shizuku (including Porter&apos;s Shizuku bridge), Root, or Dhizuku to unlock silent installs, installer spoofing, and mode-specific shell flags. Save your favorites into <strong>Installer Profiles</strong> for one-tap specialized installs.
-              </p>
-            </div>
-            <ul className="grid flex-1 gap-2 sm:grid-cols-2">
-              {shizuku.map((s) => (
-                <li
-                  key={s}
-                  className="flex items-start gap-2 text-sm text-zinc-800 dark:text-zinc-200"
-                >
-                  <span
-                    aria-hidden
-                    className="mt-1.5 h-1.5 w-1.5 flex-none rounded-full bg-[color:var(--brand)]"
-                  />
-                  {s}
-                </li>
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-widest text-[color:var(--brand)]">
+              Community Proof
+            </span>
+            <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-stone-900 sm:text-3xl font-display dark:text-stone-50">
+              Loved by Android power users
+            </h2>
+          </div>
+          <div className="inline-flex items-center gap-1.5 text-sm font-semibold text-stone-600 dark:text-stone-300">
+            <div className="flex text-orange-500">
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} size={14} className="fill-current" aria-hidden />
               ))}
-            </ul>
+            </div>
+            <span>4.8 average across 650+ Play Store ratings</span>
           </div>
         </div>
+
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
+          {reviews.map((r) => (
+            <blockquote
+              key={r.author}
+              className="flex flex-col justify-between rounded-3xl border border-[color:var(--border-subtle)] bg-[color:var(--surface)] p-6 shadow-sm"
+            >
+              <div>
+                <Quote size={20} className="text-[color:var(--brand)]/60" aria-hidden />
+                <p className="mt-3 text-sm leading-6 text-stone-700 dark:text-stone-200">
+                  &ldquo;{r.quote}&rdquo;
+                </p>
+              </div>
+              <footer className="mt-5 flex items-center justify-between border-t border-[color:var(--border-subtle)] pt-3 text-xs">
+                <span className="font-bold text-stone-900 dark:text-stone-50">{r.author}</span>
+                <span className="text-stone-500 dark:text-stone-400">{r.label}</span>
+              </footer>
+            </blockquote>
+          ))}
+        </div>
       </section>
 
-      {/* Privacy */}
+      {/* Privacy & Open Source */}
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-        <div className="grid gap-8 md:grid-cols-2 md:items-center">
+        <div className="grid gap-8 rounded-3xl border border-[color:var(--border-subtle)] bg-[color:var(--surface)] p-7 shadow-sm sm:p-10 md:grid-cols-2 md:items-center">
           <div>
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl font-display">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-500/10 px-3 py-1 text-xs font-bold text-teal-700 dark:text-teal-400">
+              <ShieldCheck size={13} aria-hidden />
+              Open Source · GPL-3.0
+            </span>
+            <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-stone-900 sm:text-3xl font-display dark:text-stone-50">
               Privacy you can actually verify
             </h2>
-            <p className="mt-3 text-zinc-600 dark:text-zinc-300">
-              No ads, no forced accounts, and never a record of what you install. The Play build reports anonymous install statistics and crashes; the GitHub and F-Droid builds ship without analytics or crash reporting. Universal Installer is GPL-3.0 open source, so none of this has to be taken on trust.
+            <p className="mt-3 text-sm leading-6 text-stone-600 sm:text-base dark:text-stone-300">
+              No ads, no forced accounts, and never a record of what you install. The Play build reports anonymous statistics and crashes; the GitHub and F-Droid builds ship with zero analytics or crash reporting.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href="/privacy"
-                className="inline-flex h-11 items-center rounded-full bg-zinc-900 px-5 text-sm font-medium text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"
+                className="inline-flex h-10 items-center rounded-full bg-stone-900 px-5 text-sm font-semibold text-white hover:bg-black dark:bg-stone-50 dark:text-stone-950"
               >
-                Read Privacy Policy
+                Privacy Policy
               </Link>
               <Link
                 href="/terms"
-                className="inline-flex h-11 items-center rounded-full border border-black/10 bg-white px-5 text-sm font-medium text-zinc-900 hover:border-black/20 dark:border-white/15 dark:bg-white/5 dark:text-white"
+                className="inline-flex h-10 items-center rounded-full border border-[color:var(--border-subtle)] bg-[color:var(--surface-soft)] px-5 text-sm font-semibold text-stone-800 hover:border-stone-400 dark:text-stone-200"
               >
                 Terms of Service
               </Link>
             </div>
           </div>
-          <ul className="grid gap-3">
+
+          <ul className="grid gap-2.5">
             {[
-              "No internet required for core install & inspection functionality",
-              "Fast MD5/SHA-256 & AppShield 650 MB scans (plus optional BYO VirusTotal API key)",
+              "No internet required for core install & inspection tools",
+              "MD5/SHA-256 & AppShield 650 MB scans (+ optional BYO VirusTotal key)",
               "MediaStore & SAF backups — zero All-Files Access required",
-              "100% ad-free core experience; installed package names are never logged",
-              "GitHub & F-Droid builds ship without any analytics or crash reporting",
-              "Fully GPL-3.0 open source — inspect every line yourself",
+              "100% ad-free core experience; installed package names never logged",
+              "GitHub & F-Droid builds ship with zero analytics or crash reporting",
             ].map((p) => (
               <li
                 key={p}
-                className="flex items-start gap-3 rounded-2xl border border-black/5 bg-white p-4 text-sm text-zinc-700 dark:border-white/10 dark:bg-white/5 dark:text-zinc-200"
+                className="flex items-start gap-3 rounded-2xl bg-[color:var(--surface-soft)] px-4 py-3 text-sm text-stone-700 dark:text-stone-200"
               >
-                <span
+                <Check
+                  size={16}
                   aria-hidden
-                  className="mt-1 inline-block h-2 w-2 flex-none rounded-full bg-[color:var(--brand)]"
+                  className="mt-0.5 shrink-0 text-teal-600 dark:text-teal-400"
                 />
-                {p}
+                <span>{p}</span>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* Sponsor */}
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-        <div className="relative overflow-hidden rounded-3xl border border-pink-500/20 bg-gradient-to-br from-pink-50 via-white to-orange-50 p-6 sm:p-10 dark:border-pink-400/20 dark:from-pink-500/10 dark:via-zinc-950 dark:to-orange-500/10 shadow-lg">
+      {/* Download Hub */}
+      <section id="download" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-12 sm:px-6 sm:py-16">
+        <div className="relative overflow-hidden rounded-3xl border-2 border-[color:var(--brand)] bg-[color:var(--surface)] p-7 shadow-xl sm:p-12">
           <div
             aria-hidden
-            className="pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full bg-pink-400/20 blur-3xl"
+            className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[color:var(--brand)]/15 blur-3xl"
           />
-          <div className="relative flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
-            <div className="max-w-xl">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-pink-500/30 bg-white/70 px-3 py-1 text-xs font-medium text-pink-700 dark:bg-black/30 dark:text-pink-300">
-                <Heart size={12} aria-hidden className="fill-current" />
-                Support development
-              </span>
-              <h2 className="mt-4 text-2xl font-semibold tracking-tight sm:text-3xl font-display">
-                Sponsor development
-              </h2>
-              <p className="mt-3 text-zinc-700 dark:text-zinc-300">
-                Universal Installer is free and open source. If it saves you time,
-                consider sponsoring the project on GitHub — every contribution helps.
-              </p>
+          <div className="relative flex flex-col items-center text-center">
+            <Image
+              src="/images/icon.png"
+              alt=""
+              width={64}
+              height={64}
+              className="rounded-2xl shadow-md"
+            />
+            <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-stone-900 sm:text-4xl font-display dark:text-stone-50">
+              Ready to upgrade your installer?
+            </h2>
+            <p className="mt-3 max-w-xl text-base text-stone-600 dark:text-stone-300">
+              Join 350,000+ Android users managing Phone, Tablet, Android TV, and Wear OS packages with zero ads.
+            </p>
+
+            <div className="mt-8 grid w-full max-w-2xl gap-3 sm:grid-cols-2">
+              <TrackedLink
+                href="https://play.google.com/store/apps/details?id=app.pwhs.universalinstaller"
+                eventName="click_download"
+                eventParams={{ platform: "play_store", source: "download_hub" }}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-13 items-center justify-center gap-2.5 rounded-2xl bg-stone-900 px-6 text-base font-bold text-white shadow-sm transition-all hover:bg-black hover:scale-[1.01] active:scale-[0.99] dark:bg-stone-50 dark:text-stone-950"
+              >
+                <FaGooglePlay size={18} aria-hidden />
+                Get it on Google Play
+              </TrackedLink>
+              <TrackedLink
+                href="https://github.com/pass-with-high-score/universal-installer/releases/latest"
+                eventName="click_download"
+                eventParams={{ platform: "github", source: "download_hub" }}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-13 items-center justify-center gap-2.5 rounded-2xl bg-[color:var(--brand)] px-6 text-base font-bold text-white shadow-sm transition-all hover:bg-[color:var(--brand-dark)] hover:scale-[1.01] active:scale-[0.99]"
+              >
+                <Github size={19} aria-hidden />
+                GitHub (APK, TV &amp; Wear OS)
+              </TrackedLink>
+              <TrackedLink
+                href="https://f-droid.org/packages/app.pwhs.universalinstaller"
+                eventName="click_download"
+                eventParams={{ platform: "fdroid", source: "download_hub" }}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-soft)] text-sm font-semibold text-stone-800 transition-colors hover:border-stone-400 dark:text-stone-200"
+              >
+                <SiFdroid size={16} className="text-[#3F6AA1]" aria-hidden />
+                F-Droid
+              </TrackedLink>
+              <TrackedLink
+                href="https://apt.izzysoft.de/fdroid/index/apk/app.pwhs.universalinstaller"
+                eventName="click_download"
+                eventParams={{ platform: "izzyondroid", source: "download_hub" }}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-soft)] text-sm font-semibold text-stone-800 transition-colors hover:border-stone-400 dark:text-stone-200"
+              >
+                <Download size={16} aria-hidden />
+                IzzyOnDroid
+              </TrackedLink>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Compact Sponsor & Telegram Community Bar */}
+      <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-24">
+        <div className="flex flex-col gap-5 rounded-3xl border border-pink-500/20 bg-gradient-to-r from-pink-50 via-[color:var(--surface)] to-orange-50 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8 dark:from-pink-500/10 dark:via-[color:var(--surface)] dark:to-orange-500/10">
+          <div className="max-w-xl">
+            <h2 className="text-xl font-bold tracking-tight text-stone-900 font-display dark:text-stone-50">
+              Free, open source, and community backed
+            </h2>
+            <p className="mt-1.5 text-sm text-stone-600 dark:text-stone-300">
+              Join our Telegram chat for help and beta updates, or sponsor development on GitHub.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href="https://t.me/blockads_android_chat"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-11 items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-5 text-sm font-semibold text-sky-700 transition-colors hover:bg-sky-500/20 dark:text-sky-300"
+            >
+              <Send size={15} aria-hidden />
+              Telegram
+            </a>
             <TrackedLink
               href="https://github.com/sponsors/pass-with-high-score"
               eventName="click_sponsor"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 w-full flex-none items-center justify-center gap-2 rounded-full bg-pink-600 px-6 text-base font-medium text-white shadow-sm transition-all hover:bg-pink-700 hover:scale-105 active:scale-95 sm:w-auto"
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-pink-600 px-5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-pink-700 active:scale-95"
             >
-              <Heart size={18} aria-hidden className="fill-current" />
-              Become a sponsor
-            </TrackedLink>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-20">
-        <div className="flex flex-col items-center gap-5 rounded-3xl border border-black/5 bg-white p-6 text-center shadow-lg sm:p-10 dark:border-white/10 dark:bg-white/5">
-          <Image
-            src="/images/icon.png"
-            alt=""
-            width={56}
-            height={56}
-            className="rounded-2xl shadow-sm"
-          />
-          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl font-display">
-            The ultimate ad-free package installer.
-          </h2>
-          <p className="max-w-xl text-zinc-600 dark:text-zinc-300">
-            Join 350,000+ users managing their Android apps with power and style.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 items-center">
-            <TrackedLink
-              href="https://play.google.com/store/apps/details?id=app.pwhs.universalinstaller"
-              eventName="click_download_cta"
-              eventParams={{ platform: "play_store" }}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-zinc-900 px-10 text-base font-bold text-white hover:bg-black dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-100 transition-all hover:scale-105 active:scale-95"
-            >
-              <FaGooglePlay size={20} aria-hidden />
-              Google Play
-            </TrackedLink>
-            <TrackedLink
-              href="https://github.com/pass-with-high-score/universal-installer"
-              eventName="click_download_cta"
-              eventParams={{ platform: "github" }}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-14 items-center justify-center gap-2 rounded-full border-2 border-black/10 bg-white px-10 text-base font-bold text-zinc-900 hover:border-black/20 dark:border-white/15 dark:bg-white/5 dark:text-white transition-all hover:scale-105 active:scale-95"
-            >
-              <Github size={20} aria-hidden />
-              GitHub
+              <Heart size={15} className="fill-current" aria-hidden />
+              Sponsor
             </TrackedLink>
           </div>
         </div>

@@ -1,37 +1,58 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --background: #faf7f4;
+  --foreground: #1c1917;
+  --surface: #ffffff;
+  --surface-soft: #f5f0ea;
+  --surface-high: #eee8e0;
+  --border-subtle: #e7e0d8;
   --brand: #ea580c;
   --brand-dark: #c2410c;
   --brand-soft: #ffedd5;
-  --accent: #3b82f6;
-  --accent-soft: #e0e7ff;
+  --accent: #0d9488;
+  --accent-soft: #ccfbf1;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-soft: var(--surface-soft);
+  --color-surface-high: var(--surface-high);
+  --color-border-subtle: var(--border-subtle);
   --color-brand: var(--brand);
   --color-brand-dark: var(--brand-dark);
   --color-brand-soft: var(--brand-soft);
   --color-accent: var(--accent);
   --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-plus-jakarta-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-    --brand-soft: #2a1407;
-    --accent-soft: #0f172a;
+    --background: #0e0d0c;
+    --foreground: #f5f2ee;
+    --surface: #181614;
+    --surface-soft: #211e1b;
+    --surface-high: #2a2521;
+    --border-subtle: #2e2924;
+    --brand-soft: #2d1609;
+    --accent-soft: #0c2c29;
   }
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-plus-jakarta-sans), var(--font-geist-sans), sans-serif;
 }
