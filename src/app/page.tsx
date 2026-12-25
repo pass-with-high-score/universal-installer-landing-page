@@ -118,10 +118,28 @@ const shizuku = [
 ];
 
 const screenshots = [
-  { src: "/images/phoneScreenshots/1.jpg", alt: "Home screen" },
-  { src: "/images/phoneScreenshots/2.jpg", alt: "Package preview" },
-  { src: "/images/phoneScreenshots/3.jpg", alt: "Installed apps list" },
-  { src: "/images/phoneScreenshots/4.jpg", alt: "Install history" },
+  { src: "/images/phoneScreenshots/1.jpg", alt: "Universal Installer v2.3.1 Install Package screen with Warm Ivory Material 3 Expressive UI", label: "Install Package" },
+  { src: "/images/phoneScreenshots/2.jpg", alt: "Manage apps tab showing user, system, disabled, and blocked filters", label: "Manage Apps" },
+  { src: "/images/phoneScreenshots/3.jpg", alt: "App action sheet with Extract, APK Inspector, AppShield, QuickDrop, Send to TV, and APKMirror", label: "App Actions" },
+  { src: "/images/phoneScreenshots/4.jpg", alt: "APK Inspector overview showing 16 KB Ready badge, APK size breakdown, and SDK levels", label: "APK Inspector" },
+  { src: "/images/phoneScreenshots/5.jpg", alt: "Security tab with AppShield scan, manifest security flags, 16 KB page size check, and Exodus trackers", label: "Security & 16 KB Check" },
+  { src: "/images/phoneScreenshots/6.jpg", alt: "Signature tab with v2/v3 signing schemes and SHA-256, SHA-1, and MD5 certificate fingerprints", label: "Signing Certificate" },
+  { src: "/images/phoneScreenshots/7.jpg", alt: "Decoded AndroidManifest.xml viewer with search, wrap, copy, and save controls", label: "Manifest Viewer" },
+  { src: "/images/phoneScreenshots/8.jpg", alt: "Settings screen with App Theme, Installer settings, Profiles, and Security & Lock", label: "Settings & Profiles" },
+];
+
+const tvScreenshots = [
+  { src: "/images/tvScreenshots/1_wireless_receive.png", alt: "Android TV wireless receive screen with QR code and pairing code", label: "Wireless Receive & QR" },
+  { src: "/images/tvScreenshots/2_local_apks.png", alt: "Android TV local APK browser with D-pad focus highlight", label: "Local APK Browser" },
+  { src: "/images/tvScreenshots/3_install_details.png", alt: "Android TV package install details showing version, size, min SDK, and target SDK", label: "Install Details" },
+  { src: "/images/tvScreenshots/4_app_manager.png", alt: "Android TV app manager with search, filters, and extract APK action", label: "TV App Manager" },
+];
+
+const wearScreenshots = [
+  { src: "/images/wearScreenshots/1.png", alt: "Wear OS APK Queue showing received smartwatch and phone packages", label: "APK Queue" },
+  { src: "/images/wearScreenshots/2.png", alt: "Wear OS install screen for a watch app package", label: "Watch App Install" },
+  { src: "/images/wearScreenshots/3.png", alt: "Wear OS warning badge for phone-only APK packages", label: "Compatibility Warning" },
+  { src: "/images/wearScreenshots/4.png", alt: "Wear OS empty queue state with phone transfer prompt", label: "Ready to Receive" },
 ];
 
 const SITE_URL = "https://universal-installer.pwhs.app";
@@ -486,22 +504,75 @@ export default async function Home() {
           Material 3 Expressive UI
         </h2>
         <p className="mt-2 max-w-2xl text-zinc-600 dark:text-zinc-400">
-          Fluid transitions, ShortNavigationBar, Warm Ivory light theme, and a crisp Orange identity.
+          Fluid transitions, ShortNavigationBar, Warm Ivory light theme, and a crisp Orange identity across Phone, Android TV, and Wear OS.
         </p>
-        <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
+
+        {/* Phone Screenshots */}
+        <h3 className="mt-10 text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+          Phone &amp; Tablet (v2.3.1)
+        </h3>
+        <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
           {screenshots.map((s) => (
-            <div
-              key={s.src}
-              className="overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm dark:border-white/10 dark:bg-zinc-900 group"
-            >
-              <Image
-                src={s.src}
-                alt={s.alt}
-                width={720}
-                height={1520}
-                className="h-auto w-full transition-transform duration-500 group-hover:scale-110"
-              />
-            </div>
+            <figure key={s.src} className="group flex flex-col gap-2">
+              <div className="overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm dark:border-white/10 dark:bg-zinc-900">
+                <Image
+                  src={s.src}
+                  alt={s.alt}
+                  width={720}
+                  height={1544}
+                  className="h-auto w-full transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <figcaption className="text-center text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                {s.label}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+
+        {/* Android TV Screenshots */}
+        <h3 className="mt-12 text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+          Android TV (10-Foot D-Pad UI)
+        </h3>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          {tvScreenshots.map((s) => (
+            <figure key={s.src} className="group flex flex-col gap-2">
+              <div className="overflow-hidden rounded-2xl border border-black/5 bg-zinc-950 shadow-sm dark:border-white/10">
+                <Image
+                  src={s.src}
+                  alt={s.alt}
+                  width={1920}
+                  height={1080}
+                  className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </div>
+              <figcaption className="text-center text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                {s.label}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+
+        {/* Wear OS Screenshots */}
+        <h3 className="mt-12 text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+          Wear OS (Smartwatch Companion)
+        </h3>
+        <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {wearScreenshots.map((s) => (
+            <figure key={s.src} className="group flex flex-col items-center gap-2">
+              <div className="w-full max-w-[220px] overflow-hidden rounded-3xl border border-black/10 bg-black shadow-sm dark:border-white/15">
+                <Image
+                  src={s.src}
+                  alt={s.alt}
+                  width={454}
+                  height={454}
+                  className="h-auto w-full transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <figcaption className="text-center text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                {s.label}
+              </figcaption>
+            </figure>
           ))}
         </div>
       </section>
